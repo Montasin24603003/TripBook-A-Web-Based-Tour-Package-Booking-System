@@ -81,7 +81,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             <div class="manager-grid">
                 <section class="manager-panel">
                     <h3>Find a Booking</h3>
-                    <form action="manager.php" method="get">
+                    <form action="manager.php" method="get" novalidate>
                         <label for="searchBookingId">Booking ID</label>
                         <input type="search" id="searchBookingId" name="bookingid"
                                placeholder="Example: TB1001"
@@ -109,21 +109,21 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
                 <section class="manager-panel">
                     <h3>Submit Operations Update</h3>
-                    <form action="manager.php" method="post">
+                    <form action="manager.php" method="post" novalidate>
                         <label for="managerName">Manager Name</label>
-                        <input type="text" id="managerName" name="managername" required
+                        <input type="text" id="managerName" name="managername"
                                value="<?php echo h($_POST["managername"] ?? ""); ?>">
 
                         <label for="managerEmail">Work Email</label>
-                        <input type="email" id="managerEmail" name="manageremail" required
+                        <input type="email" id="managerEmail" name="manageremail"
                                value="<?php echo h($_POST["manageremail"] ?? ""); ?>">
 
                         <label for="managerPassword">Password</label>
                         <input type="password" id="managerPassword" name="managerpassword"
-                               minlength="8" required>
+                              >
 
                         <label for="operation">Operation</label>
-                        <select id="operation" name="operation" required>
+                        <select id="operation" name="operation">
                             <option value="">Choose an operation</option>
                             <?php foreach ($operations as $item): ?>
                                 <option value="<?php echo h($item); ?>"
@@ -139,7 +139,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                                value="<?php echo h($_POST["bookingreference"] ?? ""); ?>">
 
                         <label for="priority">Priority</label>
-                        <select id="priority" name="priority" required>
+                        <select id="priority" name="priority">
                             <?php foreach (["normal", "high", "urgent"] as $level): ?>
                                 <option value="<?php echo h($level); ?>"
                                     <?php echo (($_POST["priority"] ?? "normal") === $level) ? "selected" : ""; ?>>
@@ -149,7 +149,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                         </select>
 
                         <label for="notes">Update Notes</label>
-                        <textarea id="notes" name="notes" rows="4" minlength="10" required><?php echo h($_POST["notes"] ?? ""); ?></textarea>
+                        <textarea id="notes" name="notes" rows="4"><?php echo h($_POST["notes"] ?? ""); ?></textarea>
 
                         <input type="submit" value="Submit Update">
                         <input type="reset" value="Clear Form">
@@ -174,3 +174,4 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     </footer>
 </body>
 </html>
+

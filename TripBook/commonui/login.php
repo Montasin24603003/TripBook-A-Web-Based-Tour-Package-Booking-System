@@ -51,17 +51,17 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 <p class="success-message" role="status"><?php echo htmlspecialchars($message, ENT_QUOTES, "UTF-8"); ?></p>
             <?php endif; ?>
 
-            <form action="login.php" method="post">
+            <form action="login.php" method="post" novalidate>
                 <label for="email">Email Address:</label>
-                <input type="email" id="email" name="email" placeholder="Enter your email" required
+                <input type="email" id="email" name="email" placeholder="Enter your email"
                        value="<?php echo htmlspecialchars($_POST["email"] ?? "", ENT_QUOTES, "UTF-8"); ?>">
 
                 <label for="password">Password:</label>
                 <input type="password" id="password" name="password" placeholder="Enter your password"
-                       minlength="8" required>
+                      >
 
                 <label for="role">Select User Role:</label>
-                <select id="role" name="role" required>
+                <select id="role" name="role">
                     <option value="">Select Role</option>
                     <?php foreach ($allowedRoles as $allowedRole): ?>
                         <option value="<?php echo htmlspecialchars($allowedRole, ENT_QUOTES, "UTF-8"); ?>"
@@ -80,3 +80,4 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     <footer><p>&copy; 2026 TripBook</p></footer>
 </body>
 </html>
+

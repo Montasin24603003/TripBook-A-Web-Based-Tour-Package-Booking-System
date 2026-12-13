@@ -20,10 +20,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $joiningDate = $_POST["joiningdate"] ?? "";
 
     if ($name === "" || !preg_match("/^[\p{L} ]+$/u", $name)) {
-        $errors[] = "Name is required; use letters and spaces only.";
+        $errors[] = "Name is; use letters and spaces only.";
     }
     if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-        $errors[] = "Enter a valid email address.";
+        $errors[] = "INVALID";
     }
     if (!preg_match("/^01[3-9][0-9]{8}$/", $phone)) {
         $errors[] = "Enter a valid 11-digit Bangladesh mobile number.";
@@ -84,37 +84,37 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             <h2>Admin Registration</h2>
             <p>Create an administrator profile for TripBook.</p>
 
-            <form id="registrationForm" action="register.php" method="post">
+            <form id="registrationForm" action="register.php" method="post" novalidate>
                 <label for="fullname">Full Name:</label>
-                <input type="text" id="fullname" name="fullname" placeholder="Enter your full name" required value="<?php echo h($_POST['fullname'] ?? ''); ?>">
+                <input type="text" id="fullname" name="fullname" placeholder="Enter your full name" value="<?php echo h($_POST['fullname'] ?? ''); ?>">
                 <p id="fullnameError" class="field-message" aria-live="polite"></p>
 
                 <label for="email">Email Address:</label>
-                <input type="email" id="email" name="email" placeholder="Enter your email" required value="<?php echo h($_POST['email'] ?? ''); ?>">
+                <input type="email" id="email" name="email" placeholder="Enter your email" value="<?php echo h($_POST['email'] ?? ''); ?>">
                 <p id="emailError" class="field-message" aria-live="polite"></p>
 
                 <label for="phone">Phone Number:</label>
-                <input type="tel" id="phone" name="phone" placeholder="Example: 01712345678" required pattern="01[3-9][0-9]{8}" value="<?php echo h($_POST['phone'] ?? ''); ?>">
+                <input type="tel" id="phone" name="phone" placeholder="Example: 01712345678" value="<?php echo h($_POST['phone'] ?? ''); ?>">
                 <p id="phoneError" class="field-message" aria-live="polite"></p>
 
                 <label for="username">Username:</label>
-                <input type="text" id="username" name="username" placeholder="Choose a username" required minlength="4" maxlength="20" pattern="[A-Za-z0-9_.-]{4,20}" value="<?php echo h($_POST['username'] ?? ''); ?>">
+                <input type="text" id="username" name="username" placeholder="Choose a username" value="<?php echo h($_POST['username'] ?? ''); ?>">
                 <p id="usernameError" class="field-message" aria-live="polite"></p>
 
                 <label for="password">Password:</label>
-                <input type="password" id="password" name="password" placeholder="Create a password" required minlength="8">
+                <input type="password" id="password" name="password" placeholder="Create a password">
                 <p id="passwordError" class="field-message" aria-live="polite"></p>
 
                 <label for="confirmPassword">Confirm Password:</label>
-                <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Re-enter your password" required minlength="8">
+                <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Re-enter your password">
                 <p id="confirmPasswordError" class="field-message" aria-live="polite"></p>
 
                 <label for="adminid">Admin ID:</label>
-                <input type="text" id="adminid" name="adminid" placeholder="Example: ADM-1001" required pattern="ADM-[0-9]{4,6}" value="<?php echo h($_POST['adminid'] ?? ''); ?>">
+                <input type="text" id="adminid" name="adminid" placeholder="Example: ADM-1001" value="<?php echo h($_POST['adminid'] ?? ''); ?>">
                 <p id="adminidError" class="field-message" aria-live="polite"></p>
 
                 <label for="department">Department:</label>
-                <select id="department" name="department" required>
+                <select id="department" name="department">
                     <option value="">Select Department</option>
                     <option value="administration" <?php echo (($_POST["department"] ?? "") === "administration") ? "selected" : ""; ?>>Administration</option>
                     <option value="operations" <?php echo (($_POST["department"] ?? "") === "operations") ? "selected" : ""; ?>>Operations</option>
@@ -123,7 +123,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 <p id="departmentError" class="field-message" aria-live="polite"></p>
 
                 <label for="joiningdate">Joining Date:</label>
-                <input type="date" id="joiningdate" name="joiningdate" required max="<?php echo date('Y-m-d'); ?>" value="<?php echo h($_POST['joiningdate'] ?? ''); ?>">
+                <input type="date" id="joiningdate" name="joiningdate" value="<?php echo h($_POST['joiningdate'] ?? ''); ?>">
                 <p id="joiningdateError" class="field-message" aria-live="polite"></p>
 
                 <div id="formMessage" class="validation-message" aria-live="polite">
@@ -146,5 +146,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     <footer><p>&copy; 2026 TripBook Admin Portal</p></footer>
 </body>
 </html>
+
 
 
